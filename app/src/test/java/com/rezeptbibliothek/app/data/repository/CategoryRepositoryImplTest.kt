@@ -272,6 +272,7 @@ class CategoryRepositoryImplTest {
         override suspend fun deleteRecipesForTag(tagId: Long) {
             deletedTagAssociations.add(tagId)
         }
+        override suspend fun updateTitleImageRef(recipeId: Long, titleImageRef: String?, updatedAt: Long) {}
         override suspend fun insertRecipeWithCategories(recipe: RecipeEntity, categoryIds: List<Long>): Long = recipe.id
         override suspend fun insertRecipeWithTags(recipe: RecipeEntity, tagIds: List<Long>): Long = recipe.id
         override suspend fun replaceRecipeCategories(recipeId: Long, categoryIds: List<Long>) {}

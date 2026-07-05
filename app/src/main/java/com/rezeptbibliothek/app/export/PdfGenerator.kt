@@ -64,7 +64,7 @@ class PdfGenerator @Inject constructor() {
             pageNumber++
             val pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
             currentPage = document.startPage(pageInfo)
-            canvas = currentPage!!.canvas
+            canvas = currentPage?.canvas
             yPos = MARGIN_TOP
         }
 
@@ -230,7 +230,7 @@ class PdfGenerator @Inject constructor() {
             pageNumber++
             val pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
             currentPage = document.startPage(pageInfo)
-            canvas = currentPage!!.canvas
+            canvas = currentPage?.canvas
             yPos = MARGIN_TOP
         }
 
@@ -373,7 +373,7 @@ class PdfGenerator @Inject constructor() {
         return if (value == value.toLong().toDouble()) {
             value.toLong().toString()
         } else {
-            "%.2f".format(value).trimEnd('0').trimEnd('.')
+            String.format(java.util.Locale.US, "%.2f", value).trimEnd('0').trimEnd('.')
         }
     }
 

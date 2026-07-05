@@ -10,7 +10,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -110,11 +112,16 @@ class FilterViewModelTest {
 
     @Test
     fun `filterCount reflects number of active filters`() = runTest {
+        val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.filterCount.collect {}
+        }
+
         viewModel.addFilter(RecipeFilter.ByFavorites(true))
         viewModel.addFilter(RecipeFilter.ByCookingTime(min = 5, max = null))
         advanceUntilIdle()
 
         assertEquals(2, viewModel.filterCount.value)
+        collectJob.cancel()
     }
 
     @Test
@@ -122,6 +129,10 @@ class FilterViewModelTest {
         val recipe1 = sampleSummary(1, "Banana Smoothie", createdAt = Instant.ofEpochMilli(1000))
         val recipe2 = sampleSummary(2, "Apple Pie", createdAt = Instant.ofEpochMilli(2000))
         fakeFilterEngine.results = listOf(recipe1, recipe2)
+
+        val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.filteredResults.collect {}
+        }
 
         viewModel.addFilter(RecipeFilter.ByFavorites(true))
         viewModel.setSort(SortCriterion.TITLE)
@@ -132,6 +143,7 @@ class FilterViewModelTest {
         assertEquals(2, results.size)
         assertEquals("Apple Pie", results[0].title)
         assertEquals("Banana Smoothie", results[1].title)
+        collectJob.cancel()
     }
 
     @Test
@@ -146,11 +158,16 @@ class FilterViewModelTest {
 
     @Test
     fun `adding filter passes correct filter set to engine`() = runTest {
+        val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.filteredResults.collect {}
+        }
+
         val filter = RecipeFilter.ByCategory(setOf(1L, 2L))
         viewModel.addFilter(filter)
         advanceUntilIdle()
 
         assertEquals(setOf(filter), fakeFilterEngine.lastFilters)
+        collectJob.cancel()
     }
 
     private fun sampleSummary(id: Long, title: String, createdAt: Instant = Instant.now()) = RecipeSummary(

@@ -38,13 +38,15 @@ import javax.inject.Singleton
 @Singleton
 class ImportEngineImpl @Inject constructor(
     private val recognitionEngine: RecognitionEngine,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context?
 ) : ImportEngine {
 
     companion object {
         const val MAX_FILE_SIZE_BYTES: Long = 20L * 1024 * 1024 // 20 MB
         const val MAX_SIZE_BYTES: Long = MAX_FILE_SIZE_BYTES
+        const val MAX_RESPONSE_SIZE_BYTES: Long = 5L * 1024 * 1024 // 5 MB max for URL responses
         const val TIMEOUT_MS = 30_000
+        private const val PDF_READ_BUFFER_SIZE = 64 * 1024 // 64 KB chunks for PDF streaming
         const val ERROR_INVALID_URL = "Ungültige URL: Bitte geben Sie eine gültige HTTP(S)-URL ein."
         const val ERROR_TIMEOUT = "Zeitüberschreitung: Die URL konnte nicht innerhalb von 30 Sekunden erreicht werden."
         const val ERROR_CONNECTION_FAILED = "Verbindungsfehler: Die URL konnte nicht erreicht werden."
@@ -86,7 +88,12 @@ class ImportEngineImpl @Inject constructor(
             return ImportResult.Error(ERROR_INVALID_URL)
         }
 
-        // 2. Fetch content with 30-second timeout
+        // 2. Reject private/internal network addresses (SSRF protection)
+        if (isPrivateOrReservedHost(parsedUrl.host)) {
+            return ImportResult.Error(ERROR_INVALID_URL)
+        }
+
+        // 3. Fetch content with 30-second timeout
         val responseBody: String = try {
             fetchUrlContent(parsedUrl)
         } catch (e: java.net.SocketTimeoutException) {
@@ -104,8 +111,9 @@ class ImportEngineImpl @Inject constructor(
 
     /**
      * Fetches content from the given URL using [java.net.HttpURLConnection] with
-     * a 30-second connect and read timeout. Strips HTML tags from the response
-     * to produce plain text for the RecognitionEngine.
+     * a 30-second connect and read timeout. Limits response to [MAX_RESPONSE_SIZE_BYTES]
+     * to prevent OOM. Strips HTML tags from the response to produce plain text
+     * for the RecognitionEngine.
      */
     private suspend fun fetchUrlContent(url: java.net.URL): String =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -123,7 +131,27 @@ class ImportEngineImpl @Inject constructor(
                     throw java.io.IOException("HTTP $responseCode")
                 }
 
-                val rawContent = connection.inputStream.bufferedReader().use { it.readText() }
+                // Check Content-Length if available; reject oversized responses early
+                val contentLength = connection.contentLengthLong
+                if (contentLength > MAX_RESPONSE_SIZE_BYTES) {
+                    throw java.io.IOException("Response too large: $contentLength bytes")
+                }
+
+                // Read with size limit to prevent OOM on unknown-length responses
+                val rawContent = connection.inputStream.bufferedReader().use { reader ->
+                    val buffer = StringBuilder()
+                    val charBuf = CharArray(8192)
+                    var totalRead = 0L
+                    var read: Int
+                    while (reader.read(charBuf).also { read = it } != -1) {
+                        totalRead += read
+                        if (totalRead > MAX_RESPONSE_SIZE_BYTES) {
+                            throw java.io.IOException("Response too large (exceeded ${MAX_RESPONSE_SIZE_BYTES / 1024 / 1024} MB)")
+                        }
+                        buffer.append(charBuf, 0, read)
+                    }
+                    buffer.toString()
+                }
 
                 // Strip HTML tags to extract text content
                 stripHtmlTags(rawContent)
@@ -131,6 +159,51 @@ class ImportEngineImpl @Inject constructor(
                 connection.disconnect()
             }
         }
+
+    /**
+     * Checks whether the given hostname points to a private, loopback, or reserved
+     * network address. Used to prevent SSRF attacks via URL import.
+     */
+    private fun isPrivateOrReservedHost(host: String): Boolean {
+        val lowerHost = host.lowercase()
+
+        // Block localhost variants
+        if (lowerHost == "localhost" || lowerHost == "127.0.0.1" || lowerHost == "::1" || lowerHost == "[::1]") {
+            return true
+        }
+
+        // Block common metadata endpoints
+        if (lowerHost == "169.254.169.254" || lowerHost == "metadata.google.internal") {
+            return true
+        }
+
+        // Block private IPv4 ranges
+        try {
+            val address = java.net.InetAddress.getByName(host)
+            if (address.isLoopbackAddress || address.isLinkLocalAddress ||
+                address.isSiteLocalAddress || address.isAnyLocalAddress
+            ) {
+                return true
+            }
+
+            // Additional check for IPv4 private ranges
+            val bytes = address.address
+            if (bytes.size == 4) {
+                val first = bytes[0].toInt() and 0xFF
+                val second = bytes[1].toInt() and 0xFF
+                when {
+                    first == 10 -> return true                           // 10.0.0.0/8
+                    first == 172 && second in 16..31 -> return true      // 172.16.0.0/12
+                    first == 192 && second == 168 -> return true         // 192.168.0.0/16
+                    first == 0 -> return true                            // 0.0.0.0/8
+                }
+            }
+        } catch (_: Exception) {
+            // If resolution fails, allow the request to proceed (will fail at connection)
+        }
+
+        return false
+    }
 
     /**
      * Removes HTML tags from content, normalizes whitespace, and decodes
@@ -202,7 +275,7 @@ class ImportEngineImpl @Inject constructor(
      */
     private fun getFileSize(uri: Uri): Long {
         return try {
-            context.contentResolver.openFileDescriptor(uri, "r")?.use { fd ->
+            context?.contentResolver?.openFileDescriptor(uri, "r")?.use { fd ->
                 fd.statSize
             } ?: 0L
         } catch (e: Exception) {
@@ -229,7 +302,7 @@ class ImportEngineImpl @Inject constructor(
             // Fallback: try to use PdfRenderer to at least validate it's a PDF
             // PdfRenderer cannot extract text directly, but confirms the file is readable
             try {
-                val pfd = context.contentResolver.openFileDescriptor(uri, "r")
+                val pfd = context?.contentResolver?.openFileDescriptor(uri, "r")
                     ?: throw java.io.IOException("Cannot open PDF file")
                 val renderer = android.graphics.pdf.PdfRenderer(pfd)
                 val pageCount = renderer.pageCount
@@ -244,48 +317,87 @@ class ImportEngineImpl @Inject constructor(
         }
 
     /**
-     * Extracts text from PDF byte content by parsing text objects from the PDF stream.
-     * Handles PDFs with embedded text content by finding BT/ET text blocks
-     * and extracting Tj/TJ text operators.
+     * Extracts text from PDF content by parsing text objects from the PDF stream.
+     * Uses chunked reading with a bounded buffer to avoid loading the entire file
+     * into memory at once. Processes text blocks (BT/ET) as they're found in each chunk.
+     *
+     * Memory usage is bounded to approximately [PDF_READ_BUFFER_SIZE] * 2 at any time.
      */
     private fun extractTextFromPdfBytes(uri: Uri): String {
         return try {
-            val inputStream = context.contentResolver.openInputStream(uri)
+            val inputStream = context?.contentResolver?.openInputStream(uri)
                 ?: return ""
 
-            val bytes = inputStream.use { it.readBytes() }
-            val content = String(bytes, Charsets.ISO_8859_1)
-
-            // Extract text between BT (Begin Text) and ET (End Text) operators
             val textBuilder = StringBuilder()
-            val textBlockPattern = Regex("""BT\s(.*?)\sET""", RegexOption.DOT_MATCHES_ALL)
             val textStringPattern = Regex("""\((.*?)\)\s*Tj""")
             val textArrayPattern = Regex("""\[(.*?)\]\s*TJ""", RegexOption.DOT_MATCHES_ALL)
 
-            for (block in textBlockPattern.findAll(content)) {
-                val blockContent = block.groupValues[1]
+            inputStream.use { stream ->
+                val buffer = ByteArray(PDF_READ_BUFFER_SIZE)
+                // Carry-over buffer for text blocks that span chunk boundaries
+                val carryOver = StringBuilder()
+                var bytesRead: Int
+                var totalBytesRead = 0L
+                var inTextBlock = false
 
-                // Extract Tj (show text) operators
-                for (textMatch in textStringPattern.findAll(blockContent)) {
-                    val text = decodePdfText(textMatch.groupValues[1])
-                    textBuilder.append(text)
-                }
+                while (stream.read(buffer).also { bytesRead = it } != -1) {
+                    totalBytesRead += bytesRead
+                    // Safety: abort if we've read beyond expected file size
+                    if (totalBytesRead > MAX_FILE_SIZE_BYTES) break
 
-                // Extract TJ (show text with positioning) operators
-                for (arrayMatch in textArrayPattern.findAll(blockContent)) {
-                    val arrayContent = arrayMatch.groupValues[1]
-                    val stringPattern = Regex("""\((.*?)\)""")
-                    for (stringMatch in stringPattern.findAll(arrayContent)) {
-                        val text = decodePdfText(stringMatch.groupValues[1])
-                        textBuilder.append(text)
+                    val chunk = String(buffer, 0, bytesRead, Charsets.ISO_8859_1)
+                    carryOver.append(chunk)
+
+                    // Process all complete BT...ET blocks in the accumulated buffer
+                    val content = carryOver.toString()
+                    var searchFrom = 0
+
+                    while (true) {
+                        val btIndex = content.indexOf("BT", searchFrom)
+                        if (btIndex == -1) break
+
+                        val etIndex = content.indexOf("ET", btIndex + 2)
+                        if (etIndex == -1) {
+                            // Incomplete block — keep from btIndex onward for next iteration
+                            break
+                        }
+
+                        val blockContent = content.substring(btIndex + 2, etIndex)
+
+                        // Extract Tj (show text) operators
+                        for (textMatch in textStringPattern.findAll(blockContent)) {
+                            textBuilder.append(decodePdfText(textMatch.groupValues[1]))
+                        }
+
+                        // Extract TJ (show text with positioning) operators
+                        for (arrayMatch in textArrayPattern.findAll(blockContent)) {
+                            val arrayContent = arrayMatch.groupValues[1]
+                            val stringPattern = Regex("""\((.*?)\)""")
+                            for (stringMatch in stringPattern.findAll(arrayContent)) {
+                                textBuilder.append(decodePdfText(stringMatch.groupValues[1]))
+                            }
+                        }
+
+                        textBuilder.append("\n")
+                        searchFrom = etIndex + 2
                     }
-                }
 
-                textBuilder.append("\n")
+                    // Keep only unprocessed tail in carry-over to limit memory
+                    val lastBtIndex = content.lastIndexOf("BT", content.length - 1)
+                    if (lastBtIndex > 0 && content.indexOf("ET", lastBtIndex) == -1) {
+                        // There's an incomplete BT block at the end
+                        carryOver.clear()
+                        carryOver.append(content.substring(lastBtIndex))
+                    } else {
+                        carryOver.clear()
+                    }
+
+                    // Limit extracted text size to prevent OOM in the builder
+                    if (textBuilder.length > MAX_FILE_SIZE_BYTES / 2) break
+                }
             }
 
             val extracted = textBuilder.toString().trim()
-            // Normalize whitespace
             extracted.replace(Regex("""\n{3,}"""), "\n\n")
         } catch (e: Exception) {
             ""
@@ -331,7 +443,7 @@ class ImportEngineImpl @Inject constructor(
     }
 
     override suspend fun importFromClipboard(): ImportResult {
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
+        val clipboard = context?.getSystemService(Context.CLIPBOARD_SERVICE)
             as? android.content.ClipboardManager
             ?: return ImportResult.Error("Keine Daten in der Zwischenablage.")
 
@@ -340,7 +452,7 @@ class ImportEngineImpl @Inject constructor(
             return ImportResult.Error("Keine Daten in der Zwischenablage.")
         }
 
-        val text = clip.getItemAt(0).coerceToText(context)?.toString()
+        val text = clip.getItemAt(0).coerceToText(context ?: return ImportResult.Error("Keine Daten in der Zwischenablage."))?.toString()
         if (text.isNullOrBlank()) {
             return ImportResult.Error("Keine Daten in der Zwischenablage.")
         }

@@ -238,23 +238,30 @@ class CategoryTagPropertyTest : FunSpec({
             // Run autocomplete search
             val results = fakeTagRepo.searchByName(prefix)
 
-            // Property 1: All results contain the prefix as a case-insensitive substring
-            val allContainPrefix = results.all { tagName ->
-                tagName.lowercase().contains(prefix.lowercase())
-            }
-
-            // Property 2: Max 10 results
-            val maxTenResults = results.size <= 10
-
-            // Property 3: No matching tag is excluded (up to the 10 limit)
-            val allMatchingTags = tagNames.filter { it.lowercase().contains(prefix.lowercase()) }
-            val noFalseExclusions = if (allMatchingTags.size <= 10) {
-                results.size == allMatchingTags.size
+            // Use trimmed prefix for comparison (matching searchByName behavior)
+            val trimmedPrefix = prefix.trim()
+            if (trimmedPrefix.isEmpty()) {
+                // searchByName returns empty for empty/whitespace queries
+                results.isEmpty()
             } else {
-                results.size == 10
-            }
+                // Property 1: All results contain the prefix as a case-insensitive substring
+                val allContainPrefix = results.all { tagName ->
+                    tagName.lowercase().contains(trimmedPrefix.lowercase())
+                }
 
-            allContainPrefix && maxTenResults && noFalseExclusions
+                // Property 2: Max 10 results
+                val maxTenResults = results.size <= 10
+
+                // Property 3: No matching tag is excluded (up to the 10 limit)
+                val allMatchingTags = tagNames.filter { it.lowercase().contains(trimmedPrefix.lowercase()) }
+                val noFalseExclusions = if (allMatchingTags.size <= 10) {
+                    results.size == allMatchingTags.size
+                } else {
+                    results.size == 10
+                }
+
+                allContainPrefix && maxTenResults && noFalseExclusions
+            }
         }
     }
 

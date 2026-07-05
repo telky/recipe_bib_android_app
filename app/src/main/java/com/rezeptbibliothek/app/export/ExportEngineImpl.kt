@@ -308,7 +308,7 @@ class ExportEngineImpl @Inject constructor(
         return if (value == value.toLong().toDouble()) {
             value.toLong().toString()
         } else {
-            "%.2f".format(value).trimEnd('0').trimEnd('.')
+            String.format(java.util.Locale.US, "%.2f", value).trimEnd('0').trimEnd('.')
         }
     }
 

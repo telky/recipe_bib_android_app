@@ -30,8 +30,15 @@ class FilterEngineImpl @Inject constructor(
     override fun applyFilters(filters: Set<RecipeFilter>): Flow<List<RecipeSummary>> {
         val query = buildFilterQuery(filters)
         return filterDao.filter(query).map { entities ->
+            if (entities.isEmpty()) return@map emptyList()
+            val recipeIds = entities.map { it.id }
+            val allCategories = categoryDao.getCategoriesForRecipes(recipeIds)
+            val categoriesByRecipeId = allCategories.groupBy(
+                keySelector = { it.recipeId },
+                valueTransform = { com.rezeptbibliothek.app.data.local.entity.CategoryEntity(id = it.id, name = it.name, isPredefined = it.isPredefined) }
+            )
             entities.map { entity ->
-                val categories = categoryDao.getCategoriesForRecipe(entity.id)
+                val categories = categoriesByRecipeId[entity.id].orEmpty()
                 entity.toSummary(categories)
             }
         }

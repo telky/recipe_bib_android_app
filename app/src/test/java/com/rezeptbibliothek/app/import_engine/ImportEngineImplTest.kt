@@ -419,14 +419,8 @@ class ImportEngineImplTest {
          * Uses a null context (suppressed) since importFromText never accesses it.
          * Requires android.testOptions.unitTests.isReturnDefaultValues = true.
          */
-        @Suppress("UNCHECKED_CAST")
         private fun createTestImportEngine(recognitionEngine: RecognitionEngine): ImportEngineImpl {
-            // The Android stub context won't be accessed by importFromText
-            val nullContext = null as android.content.Context?
-            return ImportEngineImpl(
-                recognitionEngine = recognitionEngine,
-                context = nullContext as android.content.Context
-            )
+            return ImportEngineTestHelper.createForTesting(recognitionEngine)
         }
     }
 }

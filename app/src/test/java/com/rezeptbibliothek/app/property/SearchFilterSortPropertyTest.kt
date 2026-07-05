@@ -166,10 +166,17 @@ class SearchFilterSortPropertyTest : FunSpec({
             .filter { it.length >= 2 }
 
         forAll(queryArb) { query ->
+            // Use numeric-only placeholder text that won't match any letter-only query
+            val safeTitle1 = "111111"
+            val safeTitle2 = "222222"
+            val safeTitle3 = "333333"
+            val safeIngredients = "444444"
+            val safeDescription = "555555"
+
             // Simulate three recipes: one with query in title, one in ingredients, one in description
-            val titleMatch = SearchableRecipe(1, "Recipe with $query", "flour eggs", "a basic recipe")
-            val ingredientMatch = SearchableRecipe(2, "Some recipe", "$query spice", "a tasty dish")
-            val descriptionMatch = SearchableRecipe(3, "Another recipe", "salt pepper", "uses $query flavor")
+            val titleMatch = SearchableRecipe(1, "$safeTitle1 $query", safeIngredients, safeDescription)
+            val ingredientMatch = SearchableRecipe(2, safeTitle2, "$query $safeIngredients", safeDescription)
+            val descriptionMatch = SearchableRecipe(3, safeTitle3, safeIngredients, "$query $safeDescription")
 
             // Apply the ranking logic used by SearchDao's ORDER BY
             fun rankRecipe(recipe: SearchableRecipe): Int {

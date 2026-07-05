@@ -144,7 +144,7 @@ class DomainModelsTest {
             RecipeFilter.ByCalories(min = 100, max = 500),
             RecipeFilter.ByProtein(min = 10.0f, max = null),
             RecipeFilter.ByFat(min = null, max = 20.0f),
-            RecipeFilter.ByCarbs(min = 0, max = 50.0f),
+            RecipeFilter.ByCarbs(min = 0.0f, max = 50.0f),
             RecipeFilter.ByCookingTime(min = 10, max = 60),
             RecipeFilter.ByPrepTime(min = null, max = 30),
             RecipeFilter.ByDifficulty(setOf(Difficulty.EASY, Difficulty.MEDIUM)),
@@ -190,12 +190,12 @@ class DomainModelsTest {
     @Test
     fun `ExportResult sealed class variants`() {
         val data = "test content".toByteArray()
-        val success: ExportResult = ExportResult.Success(data, "/path/to/file.json")
+        val success: ExportResult = ExportResult.Success(data)
         val error: ExportResult = ExportResult.Error("Insufficient storage")
 
         assert(success is ExportResult.Success)
         assert(error is ExportResult.Error)
-        assertEquals("/path/to/file.json", (success as ExportResult.Success).path)
+        assert((success as ExportResult.Success).data.contentEquals(data))
         assertEquals("Insufficient storage", (error as ExportResult.Error).message)
     }
 

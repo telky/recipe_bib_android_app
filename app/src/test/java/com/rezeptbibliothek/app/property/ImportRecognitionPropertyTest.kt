@@ -4,6 +4,7 @@ import com.rezeptbibliothek.app.domain.model.ImportResult
 import com.rezeptbibliothek.app.domain.model.RecognitionResult
 import com.rezeptbibliothek.app.domain.ai.NoOpAIService
 import com.rezeptbibliothek.app.import_engine.ImportEngineImpl
+import com.rezeptbibliothek.app.import_engine.ImportEngineTestHelper
 import com.rezeptbibliothek.app.recognition.RecognitionEngineImpl
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -408,13 +409,8 @@ class ImportRecognitionPropertyTest : FunSpec({
          * Creates an ImportEngineImpl suitable for JVM unit testing.
          * Context is null (cast to non-null) — only importFromJson is safe to call.
          */
-        @Suppress("UNCHECKED_CAST")
         private fun createTestImportEngine(recognitionEngine: RecognitionEngineImpl): ImportEngineImpl {
-            val nullContext = null as android.content.Context?
-            return ImportEngineImpl(
-                recognitionEngine = recognitionEngine,
-                context = nullContext as android.content.Context
-            )
+            return ImportEngineTestHelper.createForTesting(recognitionEngine)
         }
     }
 }

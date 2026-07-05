@@ -616,13 +616,8 @@ class ImportEngineJsonMarkdownTest {
     }
 
     companion object {
-        @Suppress("UNCHECKED_CAST")
         private fun createTestImportEngine(recognitionEngine: RecognitionEngine): ImportEngineImpl {
-            val nullContext = null as android.content.Context?
-            return ImportEngineImpl(
-                recognitionEngine = recognitionEngine,
-                context = nullContext as android.content.Context
-            )
+            return ImportEngineTestHelper.createForTesting(recognitionEngine)
         }
     }
 }

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
+import kotlin.random.Random
 
 /**
  * UI state representing the home screen content.
@@ -32,8 +33,11 @@ data class HomeUiState(
  *
  * Exposes a [HomeUiState] via [StateFlow] containing the categories, favorites,
  * recently added, recently cooked, and recommended recipe sections.
- * The recommended section selects up to 5 random recipes from the categories
- * the user has cooked most frequently.
+ * The recommended section selects up to 5 recipes from the categories
+ * the user has cooked most frequently, using a stable seed to avoid flicker.
+ *
+ * Uses a single [recipeRepository.observeAll()] flow to derive all recipe sections,
+ * avoiding redundant database observers.
  */
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -44,27 +48,29 @@ class HomeViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
+    /** Stable seed for recommendations, regenerated only on ViewModel creation. */
+    private val recommendationSeed = Random.nextInt()
+
     init {
         observeHomeData()
     }
 
     private fun observeHomeData() {
-        // Combine all flows contributing to the home screen state
+        // Use a single observeAll() flow and derive all sections from it
         combine(
             categoryRepository.observeAll().map { entities ->
                 entities.map { it.name }
             },
             recipeRepository.observeFavorites().map { it.take(10) },
-            recipeRepository.observeAll().map { it.take(10) },
-            recipeRepository.observeAll().map { recipes ->
-                recipes
-                    .filter { it.lastCookedAt != null }
-                    .sortedByDescending { it.lastCookedAt }
-                    .take(10)
-            },
             recipeRepository.observeAll()
-        ) { categories, favorites, recentlyAdded, recentlyCooked, allRecipes ->
+        ) { categories, favorites, allRecipes ->
+            val recentlyAdded = allRecipes.take(10)
+            val recentlyCooked = allRecipes
+                .filter { it.lastCookedAt != null }
+                .sortedByDescending { it.lastCookedAt }
+                .take(10)
             val recommended = computeRecommended(allRecipes)
+
             val isEmpty = categories.isEmpty() &&
                 favorites.isEmpty() &&
                 recentlyAdded.isEmpty() &&
@@ -87,7 +93,8 @@ class HomeViewModel @Inject constructor(
     /**
      * Computes up to 5 recommended recipes by:
      * 1. Finding the categories with the highest total cooked count
-     * 2. Randomly selecting up to 5 recipes from those categories
+     * 2. Selecting up to 5 recipes from those categories using a stable seed
+     *    to avoid UI flicker on every flow emission.
      */
     private fun computeRecommended(allRecipes: List<RecipeSummary>): List<RecipeSummary> {
         if (allRecipes.isEmpty()) return emptyList()
@@ -118,7 +125,8 @@ class HomeViewModel @Inject constructor(
             .filter { recipe -> recipe.categories.any { it in topCategories } }
             .distinctBy { it.id }
 
-        // Randomly select up to 5
-        return candidateRecipes.shuffled().take(5)
+        // Use stable seed derived from recipe IDs to avoid flicker on every emission
+        val seed = recommendationSeed + candidateRecipes.sumOf { it.id }.toInt()
+        return candidateRecipes.shuffled(Random(seed)).take(5)
     }
 }
