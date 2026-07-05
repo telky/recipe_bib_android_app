@@ -1,0 +1,956 @@
+{
+  "pbtResults": {
+    "5.4 Write property tests for search, filter, and sort": {
+      "status": "passed",
+      "lastRunTimestamp": 1783169940659
+    },
+    "6.4 Write property tests for recipe management": {
+      "status": "passed",
+      "lastRunTimestamp": 1783169994782
+    },
+    "8.5 Write property tests for import and recognition": {
+      "status": "passed",
+      "lastRunTimestamp": 1783275299274
+    },
+    "11.3 Write property tests for shopping list": {
+      "status": "passed",
+      "lastRunTimestamp": 1783275563930
+    },
+    "9.4 Write property tests for export round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1783275622008
+    }
+  },
+  "executionHistory": {
+    "1.1 Set up Gradle project with all dependencies": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166010771
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166021701
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166576589
+      }
+    ],
+    "1.2 Define core domain models and enums": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166010942
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166580391
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166865215
+      }
+    ],
+    "1.3 Define domain interfaces and contracts": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011032
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166581086
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166865886
+      }
+    ],
+    "2.1 Create Room entities and type converters": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011124
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166870615
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167354827
+      }
+    ],
+    "2.2 Create Room DAOs": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011158
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166871417
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167355428
+      }
+    ],
+    "2.3 Create FTS4 entity and SearchDao": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011196
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166871942
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167356133
+      }
+    ],
+    "2.4 Create Room database class with migrations": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011252
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166872626
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167356989
+      }
+    ],
+    "2.5 Create entity-to-domain mappers": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011311
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166873366
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167357687
+      }
+    ],
+    "3.1 Implement RecipeRepository": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011354
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167362934
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167751331
+      }
+    ],
+    "3.2 Implement CategoryRepository and TagRepository": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011400
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167363653
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167752021
+      }
+    ],
+    "3.3 Implement ShoppingListRepository": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011454
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167364411
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167752738
+      }
+    ],
+    "3.4 Implement ImageRepository": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011521
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167365099
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167753443
+      }
+    ],
+    "4. Checkpoint - Core data layer verification": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011558
+      }
+    ],
+    "5.1 Implement SearchEngine with FTS4": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011599
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167759720
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168286573
+      }
+    ],
+    "5.2 Implement FilterEngine with dynamic query builder": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011636
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167760462
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168287202
+      }
+    ],
+    "5.3 Implement sort logic": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011677
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167761137
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168287795
+      }
+    ],
+    "5.4 Write property tests for search, filter, and sort": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011731
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168747748
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170749233
+      }
+    ],
+    "6.1 Implement recipe CRUD use cases": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011778
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167761838
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168288624
+      }
+    ],
+    "6.2 Implement portion scaling logic": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011820
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167762587
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168289313
+      }
+    ],
+    "6.3 Implement note management use cases": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011858
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168304559
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168742379
+      }
+    ],
+    "6.4 Write property tests for recipe management": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011907
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168748459
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170750119
+      }
+    ],
+    "7. Checkpoint - Business logic verification": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011939
+      }
+    ],
+    "8.1 Implement RecognitionEngine": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166011987
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783168749161
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170750713
+      }
+    ],
+    "8.2 Implement ImportEngine for text, clipboard, and share intents": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012049
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170762180
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180205958
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180226645
+      }
+    ],
+    "8.3 Implement ImportEngine for JSON and Markdown files": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012080
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170762836
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206001
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180227504
+      }
+    ],
+    "8.4 Implement ImportEngine for URL and PDF": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012119
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170763593
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206043
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180228263
+      }
+    ],
+    "8.5 Write property tests for import and recognition": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012183
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206082
+      }
+    ],
+    "9.1 Implement JSON and Markdown export": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012218
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170764415
+      }
+    ],
+    "9.2 Implement PDF and plain text export": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012258
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170765016
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206136
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180229198
+      }
+    ],
+    "9.3 Implement batch export": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012298
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206203
+      }
+    ],
+    "9.4 Write property tests for export round-trip": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012338
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206257
+      }
+    ],
+    "10. Checkpoint - Import/Export verification": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012379
+      }
+    ],
+    "11.1 Implement ShoppingListManager": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012418
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206320
+      }
+    ],
+    "11.2 Implement ShoppingListTransfer interface and Bring! integration": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012482
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206381
+      }
+    ],
+    "11.3 Write property tests for shopping list": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012533
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206455
+      }
+    ],
+    "12.1 Implement category use cases": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012573
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206502
+      }
+    ],
+    "12.2 Implement tag use cases with autocomplete": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012612
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206553
+      }
+    ],
+    "12.3 Write property tests for categories and tags": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012672
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206602
+      }
+    ],
+    "13.1 Configure Hilt modules": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012709
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167365820
+      },
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167754201
+      }
+    ],
+    "14. Checkpoint - Domain and data layer complete": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012748
+      }
+    ],
+    "15.1 Implement HomeViewModel": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012790
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206651
+      }
+    ],
+    "15.2 Implement RecipeViewModel": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012821
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206719
+      }
+    ],
+    "15.3 Implement SearchViewModel and FilterViewModel": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012855
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206761
+      }
+    ],
+    "15.4 Implement ImportViewModel and ExportViewModel": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012896
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206812
+      }
+    ],
+    "15.5 Implement ShoppingListViewModel": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012949
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206860
+      }
+    ],
+    "16.1 Set up Material Design 3 theme and common composables": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166012997
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206902
+      }
+    ],
+    "17.1 Implement navigation graph and bottom navigation": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013038
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206944
+      }
+    ],
+    "17.2 Implement HomeScreen composable": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013077
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180206993
+      }
+    ],
+    "18.1 Implement RecipeDetailScreen": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013119
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207045
+      }
+    ],
+    "18.2 Implement portion scaling UI": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013159
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207097
+      }
+    ],
+    "18.3 Implement RecipeEditScreen": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013217
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207161
+      }
+    ],
+    "19.1 Implement SearchScreen": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013258
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207201
+      }
+    ],
+    "19.2 Implement filter and sort UI": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013300
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207243
+      }
+    ],
+    "20.1 Implement ImportScreen": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013339
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207282
+      }
+    ],
+    "20.2 Implement ExportScreen": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013411
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207322
+      }
+    ],
+    "21.1 Implement ShoppingListScreen": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013449
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207359
+      }
+    ],
+    "22. Checkpoint - UI layer complete": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013480
+      }
+    ],
+    "23.1 Implement AIServiceWrapper with timeout fallback": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013533
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207413
+      }
+    ],
+    "23.2 Implement Android share intent receiver": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013578
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207495
+      }
+    ],
+    "24.1 Create Kotest custom generators": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013619
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207537
+      }
+    ],
+    "24.2 Write remaining property tests": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013658
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207594
+      }
+    ],
+    "25.1 Wire all layers together": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013699
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207642
+      }
+    ],
+    "25.2 Write integration tests": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013740
+      },
+      {
+        "executionId": "74f69bb7-379c-4153-a486-443898c00c0d",
+        "chatSessionId": "sess_ac09ce99-fae2-403b-a9b0-75b56eecd911",
+        "timestamp": 1783180207681
+      }
+    ],
+    "26. Final checkpoint - Full application verification": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166013780
+      }
+    ],
+    "1. Project setup and core domain models": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783166865936
+      }
+    ],
+    "2. Database layer (Room + FTS4)": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167357726
+      }
+    ],
+    "3. Repository implementations": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167753497
+      }
+    ],
+    "13. Dependency injection setup": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783167754263
+      }
+    ],
+    "5. Search, filter, and sort engines": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170749294
+      }
+    ],
+    "6. Recipe management use cases and validation": [
+      {
+        "executionId": "7fbd4af6-0b4f-41fe-83b5-921f0f2f6ce7",
+        "chatSessionId": "sess_037ef6dc-5926-44a9-b04f-8903a3cdc00d",
+        "timestamp": 1783170750196
+      }
+    ]
+  }
+}
