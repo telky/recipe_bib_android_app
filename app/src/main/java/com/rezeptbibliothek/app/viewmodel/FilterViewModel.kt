@@ -10,6 +10,7 @@ import com.rezeptbibliothek.app.domain.model.SortConfig
 import com.rezeptbibliothek.app.domain.model.SortCriterion
 import com.rezeptbibliothek.app.domain.model.SortDirection
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +31,7 @@ import javax.inject.Inject
  * - Filtered + sorted results as StateFlow
  * - Filter count for UI display
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class FilterViewModel @Inject constructor(
     private val filterEngine: FilterEngine,

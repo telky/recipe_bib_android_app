@@ -7,6 +7,16 @@ import androidx.room.Query
 import com.rezeptbibliothek.app.data.local.entity.CategoryEntity
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Projection class for batch-loading categories with their associated recipeId.
+ */
+data class RecipeCategoryWithName(
+    val recipeId: Long,
+    val id: Long,
+    val name: String,
+    val isPredefined: Boolean
+)
+
 @Dao
 interface CategoryDao {
 
@@ -38,4 +48,16 @@ interface CategoryDao {
         ORDER BY c.name ASC
     """)
     suspend fun getCategoriesForRecipe(recipeId: Long): List<CategoryEntity>
+
+    /**
+     * Batch-loads categories for multiple recipes at once to avoid N+1 queries.
+     * Returns a flat list; caller must group by recipeId.
+     */
+    @Query("""
+        SELECT rc.recipeId, c.* FROM category c
+        INNER JOIN recipe_category rc ON c.id = rc.categoryId
+        WHERE rc.recipeId IN (:recipeIds)
+        ORDER BY c.name ASC
+    """)
+    suspend fun getCategoriesForRecipes(recipeIds: List<Long>): List<RecipeCategoryWithName>
 }

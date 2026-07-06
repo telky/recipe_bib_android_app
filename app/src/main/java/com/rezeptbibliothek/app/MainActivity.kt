@@ -1,6 +1,7 @@
 package com.rezeptbibliothek.app
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -55,7 +56,12 @@ class MainActivity : ComponentActivity() {
         when {
             mimeType == "application/pdf" -> {
                 // For PDF shares, extract the content URI and import via PDF engine
-                val pdfUri = intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM)
+                val pdfUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM)
+                }
                 if (pdfUri != null) {
                     importViewModel.importFromPdf(pdfUri)
                 }

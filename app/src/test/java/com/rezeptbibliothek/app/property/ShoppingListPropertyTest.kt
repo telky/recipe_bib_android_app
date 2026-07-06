@@ -9,6 +9,7 @@ import com.rezeptbibliothek.app.data.local.entity.RecipeEntity
 import com.rezeptbibliothek.app.data.local.entity.RecipeTagEntity
 import com.rezeptbibliothek.app.data.local.entity.ShoppingItemEntity
 import com.rezeptbibliothek.app.data.repository.ShoppingListManagerImpl
+import com.rezeptbibliothek.app.domain.model.ShoppingItem
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
@@ -18,6 +19,7 @@ import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
+import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.of
 import io.kotest.property.forAll
 import kotlinx.coroutines.flow.Flow
@@ -241,8 +243,9 @@ class ShoppingListPropertyTest : FunSpec({
             }
             fakeShoppingItemDao.emitItems()
 
-            val result = kotlinx.coroutines.test.runTest {
-                manager.observeShoppingList().first()
+            var result: List<ShoppingItem> = emptyList()
+            kotlinx.coroutines.test.runTest {
+                result = manager.observeShoppingList().first()
             }
 
             // Verify: all purchased items appear AFTER all unpurchased items
@@ -287,8 +290,9 @@ class ShoppingListPropertyTest : FunSpec({
             }
             fakeShoppingItemDao.emitItems()
 
-            val result = kotlinx.coroutines.test.runTest {
-                manager.observeShoppingList().first()
+            var result: List<ShoppingItem> = emptyList()
+            kotlinx.coroutines.test.runTest {
+                result = manager.observeShoppingList().first()
             }
 
             // Within the unpurchased group, names should be alphabetically sorted

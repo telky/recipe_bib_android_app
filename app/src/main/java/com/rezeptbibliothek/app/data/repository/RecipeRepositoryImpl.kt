@@ -1,5 +1,7 @@
 package com.rezeptbibliothek.app.data.repository
 
+import androidx.room.withTransaction
+import com.rezeptbibliothek.app.data.local.AppDatabase
 import com.rezeptbibliothek.app.data.local.dao.CategoryDao
 import com.rezeptbibliothek.app.data.local.dao.CookingRecordDao
 import com.rezeptbibliothek.app.data.local.dao.IngredientDao
@@ -31,8 +33,10 @@ import javax.inject.Inject
  *
  * Handles transactional inserts/updates for recipes along with their related data
  * (ingredients, steps, categories, tags, notes) and maintains the FTS index in sync.
+ * All multi-step write operations are wrapped in database transactions to ensure atomicity.
  */
 class RecipeRepositoryImpl @Inject constructor(
+    private val database: AppDatabase,
     private val recipeDao: RecipeDao,
     private val ingredientDao: IngredientDao,
     private val stepDao: StepDao,
@@ -44,7 +48,7 @@ class RecipeRepositoryImpl @Inject constructor(
     private val searchDao: SearchDao
 ) : RecipeRepository {
 
-    override suspend fun insert(recipe: Recipe): Long {
+    override suspend fun insert(recipe: Recipe): Long = database.withTransaction {
         val entity = recipe.toEntity()
         val recipeId = recipeDao.insertRecipe(entity)
 
@@ -91,19 +95,18 @@ class RecipeRepositoryImpl @Inject constructor(
             tagsText = recipe.tags.joinToString(" ")
         )
 
-        return recipeId
+        recipeId
     }
 
-    override suspend fun update(recipe: Recipe) {
+    override suspend fun update(recipe: Recipe) = database.withTransaction {
         val entity = recipe.toEntity()
         recipeDao.updateRecipe(entity)
 
-        // Delete old related data and re-insert
+        // Delete old related data and re-insert (except notes, handled separately)
         ingredientDao.deleteByRecipeId(recipe.id)
         stepDao.deleteByRecipeId(recipe.id)
         recipeDao.deleteRecipeCategories(recipe.id)
         recipeDao.deleteRecipeTags(recipe.id)
-        noteDao.getByRecipeId(recipe.id).forEach { noteDao.delete(it.id) }
 
         // Re-insert ingredients
         val ingredientEntities = recipe.ingredients.mapIndexed { index, ingredient ->
@@ -133,7 +136,17 @@ class RecipeRepositoryImpl @Inject constructor(
             )
         }
 
-        // Re-insert notes
+        // Sync notes: upsert existing, insert new, delete removed
+        val existingNotes = noteDao.getByRecipeId(recipe.id)
+        val existingNoteIds = existingNotes.map { it.id }.toSet()
+        val updatedNoteIds = recipe.notes.filter { it.id != 0L }.map { it.id }.toSet()
+
+        // Delete notes that were removed
+        existingNoteIds.subtract(updatedNoteIds).forEach { noteId ->
+            noteDao.delete(noteId)
+        }
+
+        // Upsert notes (insert new ones, update existing)
         recipe.notes.forEach { note ->
             noteDao.insert(note.toEntity(recipe.id))
         }
@@ -149,7 +162,7 @@ class RecipeRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun delete(recipeId: Long) {
+    override suspend fun delete(recipeId: Long) = database.withTransaction {
         // Delete FTS entry first (before cascade removes related data)
         searchDao.deleteFtsEntry(recipeId)
         // Delete recipe (cascades handle ingredients, steps, notes, images, cooking records)
@@ -169,37 +182,25 @@ class RecipeRepositoryImpl @Inject constructor(
 
     override fun observeAll(): Flow<List<RecipeSummary>> {
         return recipeDao.observeAllRecipes().map { entities ->
-            entities.map { entity ->
-                val categories = categoryDao.getCategoriesForRecipe(entity.id)
-                entity.toSummary(categories)
-            }
+            mapEntitiesToSummaries(entities)
         }
     }
 
     override fun observeByCategory(categoryId: Long): Flow<List<RecipeSummary>> {
         return recipeDao.observeRecipesByCategory(categoryId).map { entities ->
-            entities.map { entity ->
-                val categories = categoryDao.getCategoriesForRecipe(entity.id)
-                entity.toSummary(categories)
-            }
+            mapEntitiesToSummaries(entities)
         }
     }
 
     override fun observeFavorites(): Flow<List<RecipeSummary>> {
         return recipeDao.observeFavoriteRecipes().map { entities ->
-            entities.map { entity ->
-                val categories = categoryDao.getCategoriesForRecipe(entity.id)
-                entity.toSummary(categories)
-            }
+            mapEntitiesToSummaries(entities)
         }
     }
 
     override fun observeArchived(): Flow<List<RecipeSummary>> {
         return recipeDao.observeArchivedRecipes().map { entities ->
-            entities.map { entity ->
-                val categories = categoryDao.getCategoriesForRecipe(entity.id)
-                entity.toSummary(categories)
-            }
+            mapEntitiesToSummaries(entities)
         }
     }
 
@@ -218,7 +219,7 @@ class RecipeRepositoryImpl @Inject constructor(
             updatedAt = now,
             notes = original.notes.map { it.copy(id = 0) }
         )
-        return insert(copy)
+        return insert(copy) // insert() already runs in a transaction
     }
 
     override suspend fun setArchived(recipeId: Long, archived: Boolean) {
@@ -229,7 +230,7 @@ class RecipeRepositoryImpl @Inject constructor(
         recipeDao.setFavorite(recipeId, favorite)
     }
 
-    override suspend fun markCooked(recipeId: Long, timestamp: Instant) {
+    override suspend fun markCooked(recipeId: Long, timestamp: Instant) = database.withTransaction {
         val epochMillis = timestamp.toEpochMilli()
         recipeDao.updateLastCookedAt(recipeId, epochMillis)
         recipeDao.incrementCookedCount(recipeId)
@@ -242,6 +243,28 @@ class RecipeRepositoryImpl @Inject constructor(
     }
 
     // --- Private helpers ---
+
+    /**
+     * Batch-loads categories for a list of recipe entities in a single query,
+     * then maps each entity to a [RecipeSummary]. Avoids N+1 query problem.
+     */
+    private suspend fun mapEntitiesToSummaries(
+        entities: List<com.rezeptbibliothek.app.data.local.entity.RecipeEntity>
+    ): List<RecipeSummary> {
+        if (entities.isEmpty()) return emptyList()
+
+        val recipeIds = entities.map { it.id }
+        val allCategories = categoryDao.getCategoriesForRecipes(recipeIds)
+        val categoriesByRecipeId = allCategories.groupBy(
+            keySelector = { it.recipeId },
+            valueTransform = { CategoryEntity(id = it.id, name = it.name, isPredefined = it.isPredefined) }
+        )
+
+        return entities.map { entity ->
+            val categories = categoriesByRecipeId[entity.id].orEmpty()
+            entity.toSummary(categories)
+        }
+    }
 
     /**
      * Resolves category names to their IDs. For each name:

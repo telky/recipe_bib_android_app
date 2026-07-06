@@ -4,6 +4,7 @@ import com.rezeptbibliothek.app.domain.ai.NoOpAIService
 import com.rezeptbibliothek.app.domain.RecognitionEngine
 import com.rezeptbibliothek.app.domain.model.ImportResult
 import com.rezeptbibliothek.app.domain.model.Ingredient
+import com.rezeptbibliothek.app.domain.model.Recipe
 import com.rezeptbibliothek.app.domain.model.RecognitionResult
 import com.rezeptbibliothek.app.recognition.RecognitionEngineImpl
 import kotlinx.coroutines.test.runTest
